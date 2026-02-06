@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 11: FastPlot API</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .page-title {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #333;
+    }
+    .toolbar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .toolbar button {
+      background: #2563eb;
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .toolbar button:hover { background: #1d4ed8; }
+    .toolbar button.secondary {
+      background: #6b7280;
+    }
+    .toolbar button.secondary:hover { background: #4b5563; }
+    .toolbar button.export {
+      background: #059669;
+    }
+    .toolbar button.export:hover { background: #047857; }
+    .toolbar select {
+      padding: 0.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+    .toolbar label {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+    #plotContainer {
+      display: inline-block;
+    }
+    .stats {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+    .code-example {
+      margin-top: 2rem;
+      background: #1f2937;
+      color: #e5e7eb;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      max-width: 900px;
+    }
+    .code-example .comment { color: #6b7280; }
+    .code-example .keyword { color: #c084fc; }
+    .code-example .string { color: #86efac; }
+    .code-example .function { color: #60a5fa; }
+  </style>
+</head>
+<body>
+  <h1 class="page-title"><a href="/" style="color: #2563eb; text-decoration: none;">&larr;</a> FastPlot API Demo</h1>
+
+  <div class="toolbar">
+    <label>Color by:</label>
+    <select id="colorBy">
+      <option value="lat">Latitude</option>
+      <option value="heading">Heading</option>
+      <option value="time">Time</option>
+      <option value="pitch">Pitch</option>
+      <option value="roll">Roll</option>
+    </select>
+    <button class="secondary" id="resetView">Reset View</button>
+    <button class="secondary" id="toggleAnnotations">Hide Annotations</button>
+    <button class="export" id="exportPng">Export PNG</button>
+  </div>
+
+  <div id="plotContainer"></div>
+  <div class="stats" id="stats">Loading...</div>
+
+  <div class="code-example">
+    <span class="comment">// Using the FastPlot API</span><br>
+    <span class="keyword">import</span> { <span class="function">createPlot</span> } <span class="keyword">from</span> <span class="string">'fast-plotting'</span>;<br><br>
+    <span class="keyword">const</span> plot = <span class="function">createPlot</span>({<br>
+    &nbsp;&nbsp;container: document.<span class="function">getElementById</span>(<span class="string">'plot'</span>),<br>
+    &nbsp;&nbsp;title: <span class="string">'Flight Data'</span>,<br>
+    &nbsp;&nbsp;projection: <span class="string">'mercator'</span>,<br>
+    });<br><br>
+    <span class="comment">// Load data</span><br>
+    <span class="keyword">const</span> resp = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">'/data.bin'</span>);<br>
+    plot.<span class="function">setData</span>(<span class="keyword">await</span> resp.<span class="function">arrayBuffer</span>());<br><br>
+    <span class="comment">// Add annotations</span><br>
+    plot.<span class="function">addAnnotation</span>({ type: <span class="string">'text'</span>, lat: 40.7, lon: -74, text: <span class="string">'NYC'</span> });<br><br>
+    <span class="comment">// Export</span><br>
+    <span class="keyword">const</span> blob = <span class="keyword">await</span> plot.<span class="function">exportPng</span>({ scale: 2 });
+  </div>
+
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

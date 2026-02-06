@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 02: 100k Points Stress Test</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 1rem;
+      background: #16213e;
+      border-bottom: 1px solid #0f3460;
+    }
+    header h1 { font-size: 1.2rem; }
+    header a { color: #e94560; text-decoration: none; margin-right: 1rem; }
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+    }
+    canvas {
+      flex: 1;
+      width: 100%;
+      background: #0a0a15;
+      border-radius: 4px;
+    }
+    .stats {
+      padding: 0.5rem;
+      background: #16213e;
+      border-radius: 4px;
+      margin-top: 1rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.5rem;
+    }
+    .stat { padding: 0.5rem; background: #0f3460; border-radius: 4px; }
+    .stat-label { color: #8b949e; font-size: 0.8rem; }
+    .stat-value { font-size: 1.2rem; color: #58a6ff; }
+    .controls {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .controls button {
+      background: #238636;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .controls button:hover { background: #2ea043; }
+    .controls button.active { background: #e94560; }
+    .controls select {
+      background: #16213e;
+      color: white;
+      border: 1px solid #0f3460;
+      padding: 0.5rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">&larr; Back</a>
+    <h1>Demo 02: 100k Points Stress Test</h1>
+  </header>
+  <div class="container">
+    <canvas id="canvas"></canvas>
+    <div class="controls">
+      <select id="pointCount">
+        <option value="1000">1,000 points</option>
+        <option value="10000">10,000 points</option>
+        <option value="50000">50,000 points</option>
+        <option value="100000" selected>100,000 points</option>
+        <option value="250000">250,000 points</option>
+        <option value="500000">500,000 points</option>
+        <option value="1000000">1,000,000 points</option>
+      </select>
+      <button id="regenerate">Regenerate Data</button>
+      <button id="toggleAnimation">Toggle Animation</button>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">FPS</div>
+        <div class="stat-value" id="fps">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Frame Time</div>
+        <div class="stat-value" id="frameTime">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Points</div>
+        <div class="stat-value" id="points">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">GPU Memory (est)</div>
+        <div class="stat-value" id="memory">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Load Time</div>
+        <div class="stat-value" id="loadTime">-</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

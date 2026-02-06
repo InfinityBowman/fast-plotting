@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 01: WebGL Basics</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 1rem;
+      background: #16213e;
+      border-bottom: 1px solid #0f3460;
+    }
+    header h1 { font-size: 1.2rem; }
+    header a { color: #e94560; text-decoration: none; margin-right: 1rem; }
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+    }
+    canvas {
+      flex: 1;
+      width: 100%;
+      background: #0a0a15;
+      border-radius: 4px;
+    }
+    .stats {
+      padding: 0.5rem;
+      background: #16213e;
+      border-radius: 4px;
+      margin-top: 1rem;
+      font-family: monospace;
+      font-size: 0.9rem;
+    }
+    .controls {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .controls label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .controls input[type="range"] {
+      width: 150px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">&larr; Back</a>
+    <h1>Demo 01: WebGL Basics</h1>
+  </header>
+  <div class="container">
+    <canvas id="canvas"></canvas>
+    <div class="controls">
+      <label>
+        Point Count:
+        <input type="range" id="pointCount" min="100" max="10000" value="1000" step="100">
+        <span id="pointCountValue">1000</span>
+      </label>
+      <label>
+        Point Size:
+        <input type="range" id="pointSize" min="1" max="20" value="6" step="1">
+        <span id="pointSizeValue">6</span>
+      </label>
+    </div>
+    <div class="stats" id="stats">Initializing...</div>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast Plotting - Demo Hub</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #f0f6fc;
+    }
+    .subtitle {
+      color: #8b949e;
+      margin-bottom: 2rem;
+    }
+    .demos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+      max-width: 1200px;
+    }
+    .demo-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .demo-card:hover {
+      border-color: #58a6ff;
+    }
+    .demo-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #f0f6fc;
+    }
+    .demo-card p {
+      font-size: 0.9rem;
+      color: #8b949e;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .demo-card a {
+      display: inline-block;
+      background: #238636;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .demo-card a:hover {
+      background: #2ea043;
+    }
+    .status {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+    }
+    .status.ready { background: #238636; color: white; }
+    .status.wip { background: #9e6a03; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Fast Plotting Demos</h1>
+  <p class="subtitle">Proof-of-concept explorations for high-performance data visualization</p>
+
+  <div class="demos">
+    <div class="demo-card">
+      <h2>01. WebGL Basics <span class="status ready">Ready</span></h2>
+      <p>Basic WebGL setup with point rendering. Validates shader pipeline and buffer management.</p>
+      <a href="/demos/01-webgl-basics/">Open Demo</a>
+    </div>
+
+    <div class="demo-card">
+      <h2>02. 100k Points <span class="status ready">Ready</span></h2>
+      <p>Stress test with 100,000 points. Measures FPS and validates performance assumptions.</p>
+      <a href="/demos/02-100k-points/">Open Demo</a>
+    </div>
+
+    <div class="demo-card">
+      <h2>03. Pan & Zoom <span class="status ready">Ready</span></h2>
+      <p>Interactive navigation with mouse drag and scroll wheel. GPU-based transforms.</p>
+      <a href="/demos/03-pan-zoom/">Open Demo</a>
+    </div>
+
+    <div class="demo-card">
+      <h2>04. Geographic <span class="status ready">Ready</span></h2>
+      <p>World map with Mercator projection. Points positioned by lat/lon coordinates.</p>
+      <a href="/demos/04-geographic/">Open Demo</a>
+    </div>
+
+    <div class="demo-card">
+      <h2>05. Filtering <span class="status ready">Ready</span></h2>
+      <p>Filter points by data fields (time, heading, etc.) with real-time updates.</p>
+      <a href="/demos/05-filtering/">Open Demo</a>
+    </div>
+
+    <div class="demo-card">
+      <h2>06. Scatter Plot <span class="status ready">Ready</span></h2>
+      <p>Pan/zoom scatter plot with 100k points. Same as demo 04 but without geographic projection.</p>
+      <a href="/demos/06-scatter/">Open Demo</a>
+    </div>
+
+    <div class="demo-card">
+      <h2>07. Fast Geographic <span class="status ready">Ready</span></h2>
+      <p>Pre-projects geo coords to Mercator once at load. No d3-geo calls during pan/zoom.</p>
+      <a href="/demos/07-geo-fast/">Open Demo</a>
+    </div>
+
+    <div class="demo-card">
+      <h2>08. Tooltip + Real Data <span class="status ready">Ready</span></h2>
+      <p>Loads binary data with all fields. Quadtree hover detection with tooltip showing lat, lon, time, heading, pitch, roll.</p>
+      <a href="/demos/08-tooltip/">Open Demo</a>
+    </div>
+
+    <div class="demo-card">
+      <h2>09. Exportable Plot <span class="status ready">Ready</span></h2>
+      <p>Presentation-ready plot with axes, legend, color encoding options, and PNG export for PowerPoint.</p>
+      <a href="/demos/09-export/">Open Demo</a>
+    </div>
+
+    <div class="demo-card">
+      <h2>10. Annotations <span class="status ready">Ready</span></h2>
+      <p>Lines, rectangles, and text labels in data coordinates. All move correctly with pan/zoom.</p>
+      <a href="/demos/10-annotations/">Open Demo</a>
+    </div>
+
+    <div class="demo-card">
+      <h2>11. FastPlot API <span class="status ready">Ready</span></h2>
+      <p>Clean reusable API wrapping all features. Ready for embedding in applications.</p>
+      <a href="/demos/11-api-demo/">Open Demo</a>
+    </div>
+  </div>
+</body>
+</html>

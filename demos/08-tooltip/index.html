@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 08: Tooltip</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a1628;
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 0.75rem 1rem;
+      background: #16213e;
+      border-bottom: 1px solid #0f3460;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+    header h1 { font-size: 1.1rem; }
+    header a { color: #e94560; text-decoration: none; }
+    .container {
+      flex: 1;
+      position: relative;
+    }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    canvas:active { cursor: grabbing; }
+    .overlay {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(22, 33, 62, 0.95);
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      min-width: 180px;
+      z-index: 5;
+    }
+    .overlay-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid #0f3460;
+    }
+    .overlay-row:last-child { border-bottom: none; }
+    .overlay-label { color: #8b949e; }
+    .overlay-value { color: #58a6ff; }
+    .controls {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(22, 33, 62, 0.95);
+      padding: 0.75rem;
+      border-radius: 8px;
+      z-index: 5;
+    }
+    .controls button {
+      display: block;
+      width: 100%;
+      background: #238636;
+      border: none;
+      color: white;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+    }
+    .controls button:last-child { margin-bottom: 0; }
+    .controls button:hover { background: #2ea043; }
+    .controls select {
+      width: 100%;
+      background: #16213e;
+      border: 1px solid #0f3460;
+      color: white;
+      padding: 0.4rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .tooltip {
+      position: absolute;
+      background: rgba(22, 33, 62, 0.98);
+      border: 1px solid #58a6ff;
+      border-radius: 6px;
+      padding: 0.75rem;
+      font-family: monospace;
+      font-size: 0.8rem;
+      pointer-events: none;
+      z-index: 100;
+      display: none;
+      min-width: 200px;
+    }
+    .tooltip.visible { display: block; }
+    .tooltip-title {
+      color: #58a6ff;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #0f3460;
+    }
+    .tooltip-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.2rem 0;
+    }
+    .tooltip-label { color: #8b949e; }
+    .tooltip-value { color: #f0f6fc; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <a href="/">&larr; Back</a>
+      <h1 style="display: inline; margin-left: 1rem;">Demo 08: Tooltip + Real Data</h1>
+    </div>
+  </header>
+  <div class="container">
+    <canvas id="canvas"></canvas>
+    <div class="controls">
+      <select id="pointCount">
+        <option value="1000">1k points</option>
+        <option value="10000">10k points</option>
+        <option value="100000" selected>100k points</option>
+        <option value="500000">500k points</option>
+      </select>
+      <button id="resetView">Reset View</button>
+    </div>
+    <div class="overlay">
+      <div class="overlay-row">
+        <span class="overlay-label">FPS</span>
+        <span class="overlay-value" id="fps">-</span>
+      </div>
+      <div class="overlay-row">
+        <span class="overlay-label">Zoom</span>
+        <span class="overlay-value" id="zoom">1.0x</span>
+      </div>
+      <div class="overlay-row">
+        <span class="overlay-label">Center</span>
+        <span class="overlay-value" id="center">0°, 0°</span>
+      </div>
+      <div class="overlay-row">
+        <span class="overlay-label">Points</span>
+        <span class="overlay-value" id="points">-</span>
+      </div>
+    </div>
+    <div class="tooltip" id="tooltip">
+      <div class="tooltip-title">Point Data</div>
+      <div class="tooltip-row">
+        <span class="tooltip-label">Latitude</span>
+        <span class="tooltip-value" id="tt-lat">-</span>
+      </div>
+      <div class="tooltip-row">
+        <span class="tooltip-label">Longitude</span>
+        <span class="tooltip-value" id="tt-lon">-</span>
+      </div>
+      <div class="tooltip-row">
+        <span class="tooltip-label">Time</span>
+        <span class="tooltip-value" id="tt-time">-</span>
+      </div>
+      <div class="tooltip-row">
+        <span class="tooltip-label">Heading</span>
+        <span class="tooltip-value" id="tt-heading">-</span>
+      </div>
+      <div class="tooltip-row">
+        <span class="tooltip-label">Pitch</span>
+        <span class="tooltip-value" id="tt-pitch">-</span>
+      </div>
+      <div class="tooltip-row">
+        <span class="tooltip-label">Roll</span>
+        <span class="tooltip-value" id="tt-roll">-</span>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

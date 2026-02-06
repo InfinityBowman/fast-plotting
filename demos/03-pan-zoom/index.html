@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo 03: Pan & Zoom</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a2e;
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 1rem;
+      background: #16213e;
+      border-bottom: 1px solid #0f3460;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 1.2rem; }
+    header a { color: #e94560; text-decoration: none; }
+    .container {
+      flex: 1;
+      display: flex;
+      position: relative;
+    }
+    canvas {
+      flex: 1;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .overlay {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(22, 33, 62, 0.9);
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      min-width: 200px;
+    }
+    .overlay-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid #0f3460;
+    }
+    .overlay-row:last-child { border-bottom: none; }
+    .overlay-label { color: #8b949e; }
+    .overlay-value { color: #58a6ff; }
+    .help {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: rgba(22, 33, 62, 0.9);
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #8b949e;
+    }
+    .help kbd {
+      background: #0f3460;
+      padding: 0.2rem 0.4rem;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <a href="/">&larr; Back</a>
+      <h1 style="display: inline; margin-left: 1rem;">Demo 03: Pan & Zoom</h1>
+    </div>
+    <button id="resetView" style="background: #238636; border: none; color: white; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Reset View</button>
+  </header>
+  <div class="container">
+    <canvas id="canvas"></canvas>
+    <div class="overlay">
+      <div class="overlay-row">
+        <span class="overlay-label">FPS</span>
+        <span class="overlay-value" id="fps">-</span>
+      </div>
+      <div class="overlay-row">
+        <span class="overlay-label">Zoom</span>
+        <span class="overlay-value" id="zoom">1.00x</span>
+      </div>
+      <div class="overlay-row">
+        <span class="overlay-label">Pan X</span>
+        <span class="overlay-value" id="panX">0</span>
+      </div>
+      <div class="overlay-row">
+        <span class="overlay-label">Pan Y</span>
+        <span class="overlay-value" id="panY">0</span>
+      </div>
+      <div class="overlay-row">
+        <span class="overlay-label">Points</span>
+        <span class="overlay-value" id="points">-</span>
+      </div>
+    </div>
+    <div class="help">
+      <kbd>Drag</kbd> to pan &nbsp;|&nbsp; <kbd>Scroll</kbd> to zoom &nbsp;|&nbsp; <kbd>Double-click</kbd> to reset
+    </div>
+  </div>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
